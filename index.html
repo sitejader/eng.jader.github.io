@@ -3,141 +3,318 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OPO ENGENHARIA | Soluções Técnicas</title>
+    <title>Jader Bavaresco | Engenharia e Mapeamento</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
     <style>
-        /* Configurações Gerais - Tema Tech Dark */
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #121212;
-            color: #e0e0e0;
+        /* --- ESTILO GERAL (CLEAN / MINIMALISTA) --- */
+        :root {
+            --primary-color: #0056b3; /* Azul Engenharia */
+            --text-color: #333;
+            --bg-light: #f4f7f6;
+            --white: #ffffff;
+        }
+
+        * {
             margin: 0;
             padding: 0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-light);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
         }
 
         .container {
-            text-align: center;
-            background: #1e1e1e;
-            padding: 40px;
-            border-radius: 15px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.6);
-            max-width: 400px;
-            width: 90%;
-            border-top: 4px solid #00d2ff;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
         }
 
-        .logo-placeholder {
-            width: 100px;
-            height: 100px;
-            background-color: #333;
-            border-radius: 50%;
-            margin: 0 auto 20px;
+        /* --- CABEÇALHO (HERO) --- */
+        header {
+            background-color: var(--white);
+            padding: 60px 0;
+            text-align: center;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .btn-cta {
+            background-color: #25d366; /* Verde WhatsApp */
+            color: white;
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: background 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-cta:hover {
+            background-color: #1ebc57;
+        }
+
+        /* --- SEÇÃO DE SERVIÇOS --- */
+        .section-title {
+            text-align: center;
+            margin: 60px 0 40px;
+            font-size: 2rem;
+            color: var(--primary-color);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 60px;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+            border-top: 4px solid var(--primary-color);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            margin-bottom: 15px;
+            font-size: 1.3rem;
             display: flex;
             align-items: center;
-            justify-content: center;
-            font-size: 40px;
-            border: 2px solid #ff6600;
+            gap: 10px;
         }
 
-        h1 {
-            margin: 10px 0 5px;
-            font-size: 26px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: #ffffff;
+        .card i {
+            color: var(--primary-color);
         }
 
-        .subtitle {
-            color: #aaaaaa;
-            font-size: 14px;
-            margin-bottom: 25px;
-            line-height: 1.4;
-        }
-
-        .badge {
-            display: inline-block;
-            background: #333;
-            color: #00d2ff;
-            padding: 4px 8px;
-            border-radius: 4px;
-            font-size: 11px;
-            margin-bottom: 15px;
-            font-weight: bold;
-        }
-
-        .btn {
-            display: block;
-            background: #2c2c2c;
-            color: white;
-            text-decoration: none;
-            padding: 15px;
-            margin: 10px 0;
-            border-radius: 8px;
-            transition: all 0.3s;
-            border-left: 3px solid #00d2ff;
-            text-align: left;
-            padding-left: 20px;
-        }
-
-        .btn:hover {
-            background: #383838;
-            padding-left: 25px;
-            border-left-color: #ff6600;
-        }
-
-        .btn-destaque {
-            background: linear-gradient(90deg, #00d2ff 0%, #00aaff 100%);
-            color: #000;
-            font-weight: bold;
-            border: none;
-            text-align: center;
-            padding-left: 0;
-        }
-        
-        .btn-destaque:hover {
-            padding-left: 0;
-            transform: scale(1.02);
-            color: #000;
-        }
-
-        .footer {
-            margin-top: 30px;
-            font-size: 11px;
+        .card p {
+            font-size: 0.95rem;
             color: #555;
-            border-top: 1px solid #333;
-            padding-top: 15px;
+            margin-bottom: 10px;
+        }
+
+        .card ul {
+            list-style: none;
+            margin-top: 10px;
+        }
+
+        .card ul li {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 5px;
+            padding-left: 15px;
+            position: relative;
+        }
+
+        .card ul li::before {
+            content: "•";
+            color: var(--primary-color);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        /* --- PORTFOLIO MAPAS --- */
+        .maps-section {
+            background-color: var(--white);
+            padding: 50px 0;
+            text-align: center;
+        }
+
+        .map-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .btn-map {
+            padding: 12px 25px;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            border-radius: 5px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .btn-map:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        /* --- RODAPÉ --- */
+        footer {
+            background-color: #222;
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+            margin-top: auto;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            margin: 0 15px;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .footer-info {
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 600px) {
+            header h1 { font-size: 2rem; }
+            .btn-cta { width: 100%; justify-content: center; }
         }
     </style>
 </head>
 <body>
 
+    <header>
+        <div class="container">
+            <h1>Jader Bavaresco</h1>
+            <p>Engenheiro Civil | Soluções em Projetos, Regularização e Mapeamento Digital</p>
+            <a href="https://wa.me/5569999021988" class="btn-cta" target="_blank">
+                <i class="fab fa-whatsapp"></i> Entre em Contato
+            </a>
+        </div>
+    </header>
+
     <div class="container">
-        <div class="logo-placeholder">🦉</div>
         
-        <h1>OPO ENGENHARIA</h1>
-        <div class="badge">CREA-RO ATIVO</div>
+        <h2 class="section-title">Serviços de Engenharia</h2>
         
-        <p class="subtitle">
-            Engenharia de Tráfego • Projetos Elétricos<br>
-            Mapeamento 360º • Perícias Judiciais
-        </p>
+        <div class="services-grid">
+            
+            <div class="card">
+                <h3><i class="fas fa-cubes"></i> Projetos em BIM & Arquitetura</h3>
+                <p>Desenvolvimento de projetos com tecnologia BIM, garantindo compatibilização total e visualização 3D precisa.</p>
+                <ul>
+                    <li>Projetos Arquitetônicos Residenciais e Comerciais</li>
+                    <li>Modelagem 3D e Renderização</li>
+                    <li>Compatibilização de Projetos</li>
+                </ul>
+            </div>
 
-        <a href="https://wa.me/5569SEU_NUMERO" class="btn btn-destaque">Solicitar Orçamento (WhatsApp)</a>
-        
-        <a href="#" class="btn">📂 Portfólio de Projetos</a>
-        <a href="#" class="btn">🗺️ Mapeamento Street View</a>
-        <a href="https://instagram.com/SEU_INSTAGRAM" class="btn">📸 Instagram</a>
-        <a href="mailto:SEU_EMAIL@GMAIL.COM" class="btn">📧 Enviar E-mail</a>
+            <div class="card">
+                <h3><i class="fas fa-layer-group"></i> Projetos Complementares</h3>
+                <p>Elaboração técnica completa para execução segura da obra.</p>
+                <ul>
+                    <li>Projeto Elétrico</li>
+                    <li>Projeto Hidrossanitário</li>
+                    <li>Projeto Estrutural</li>
+                </ul>
+            </div>
 
-        <div class="footer">
-            <strong>Eng. Jader Luiz Bavaresco Filho</strong><br>
-            Responsável Técnico<br>
-            © 2025 OPO ENGENHARIA
+            <div class="card">
+                <h3><i class="fas fa-fire-extinguisher"></i> Segurança e Combate a Incêndio</h3>
+                <p>Projetos essenciais para a segurança e aprovação do Corpo de Bombeiros.</p>
+                <ul>
+                    <li>PPCI (Plano de Prevenção e Proteção contra Incêndio)</li>
+                    <li>Projeto de Pânico</li>
+                    <li>Sinalização de Emergência</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3><i class="fas fa-clipboard-check"></i> Regularização e Licenças</h3>
+                <p>Gestão completa da burocracia para legalizar seu imóvel ou obra.</p>
+                <ul>
+                    <li>Regularização de Obras (Habite-se)</li>
+                    <li>Licenças e Alvarás de Construção</li>
+                    <li>Projetos e Licenciamento AGVISA (Vigilância Sanitária)</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3><i class="fas fa-map-marked-alt"></i> Gestão Territorial e Ambiental</h3>
+                <p>Organização fundiária e conformidade ambiental.</p>
+                <ul>
+                    <li>Desmembramentos e Remembramentos</li>
+                    <li>Licenciamento Ambiental</li>
+                </ul>
+            </div>
+
+             <div class="card">
+                <h3><i class="fas fa-street-view"></i> Mobile Mapping (360º)</h3>
+                <p>Tecnologia avançada para digitalização de ambientes e vias.</p>
+                <ul>
+                    <li>Levantamentos Fotográficos 360º</li>
+                    <li>Mapeamento Mobile para Inventários</li>
+                    <li>Integração com GIS</li>
+                </ul>
+            </div>
+
         </div>
     </div>
+
+    <section class="maps-section">
+        <div class="container">
+            <h2>Portfólio de Mapeamento Digital</h2>
+            <p>Confira os levantamentos realizados nas principais plataformas de mapeamento mundial.</p>
+            
+            <div class="map-buttons">
+                <a href="https://www.mapillary.com/app/user/jaderbavaresco" target="_blank" class="btn-map">
+                    <i class="fas fa-map"></i> Ver no Mapillary
+                </a>
+                <a href="#" class="btn-map"> <i class="fab fa-google"></i> Google Street View
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="social-links">
+                <a href="https://www.linkedin.com/in/jader-bavaresco-2b8b8b40/" target="_blank"><i class="fab fa-linkedin"></i></a>
+                <a href="https://wa.me/5569999021988" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                <a href="mailto:seuemail@exemplo.com"><i class="fas fa-envelope"></i></a>
+            </div>
+            <div class="footer-info">
+                <p><strong>Jader Bavaresco - Engenharia Civil</strong></p>
+                <p>Porto Velho - RO</p>
+                <p>&copy; 2025 Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
 
 </body>
 </html>
